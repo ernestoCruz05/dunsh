@@ -1,0 +1,17 @@
+name    = "dunsh"
+version = "0.1.0"
+
+[collection]
+plugins = [
+    "workspace-listener",
+    "media-dashboard",
+    "volume-controller",
+    "brightness-controller",
+    "system-metrics",
+    "clock-calendar",
+    "systray",
+    "screenshot",
+    "power-menu",
+    "audio-switcher",
+    "app-volume"
+]
