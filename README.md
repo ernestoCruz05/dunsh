@@ -100,27 +100,66 @@ bind=NONE,XF86MonBrightnessDown,spawn_shell,mplug trigger brightness_down
 Short clips for each plugin.
 
 ### systray
-D
+
+
+https://github.com/user-attachments/assets/ec02d80f-593e-44b2-9ac1-936876821959
+
+
 ### volume-controller
-D
+
+
+https://github.com/user-attachments/assets/2bdcc197-b221-4efc-b979-4f30271febd3
+
+
 ### app-volume
 Don't use Opera or Opera GX
+
+
+https://github.com/user-attachments/assets/9995aa00-ee34-4688-8ed9-4bea029ba0a3
+
+
 ### brightness-controller
 Don't have I2C char on my kernel :P
 Behaves the same way app-volume does
 ### media-dashboard
 D
+
+
+https://github.com/user-attachments/assets/bdc6290d-6631-41ec-a943-e355d35b3e94
+
+
 ### audio-switcher
-D
+
+
+https://github.com/user-attachments/assets/d5914734-c284-4afb-80fd-b400ad6f76ab
+
+
 ### clock-calendar
 1st trigger shows the clock, second trigger shows the calendar
-D
+
+
+https://github.com/user-attachments/assets/d276241f-ff2d-4d89-ad4b-91f0d83fcd56
+
+
 ### system-metrics
 This one is more laptop focused, so the updated version is on my laptop which i can't access rn :P
 ### screenshot
 This one has the ugliest sprite of them all, but i was to tired at the time to fix it :<
+
+
+https://github.com/user-attachments/assets/9125ef5b-707e-4d39-a39a-95ff897ff42d
+
+
 ### power-menu
-Left click to trigger
-D
+Left click to trigger one of the logout options, you might need to change the .lua to call for the right tool
+
+
+https://github.com/user-attachments/assets/900aff26-e44a-4906-a395-cba839f41161
+
+
 ### workspace-listener
-D
+
+
+https://github.com/user-attachments/assets/712d4707-c834-4da6-a4de-fc234025fdf0
+
+
