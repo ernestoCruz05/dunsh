@@ -5,6 +5,18 @@ local last_title = ""
 local last_artist = ""
 local last_status = ""
 local last_art_url = nil
+local last_theme = nil
+
+local function current_theme()
+    local cache = os.getenv("XDG_CACHE_HOME") or (os.getenv("HOME") .. "/.cache")
+    local f = io.open(cache .. "/mplug/theme-state", "r")
+    if not f then
+        return "dawn"
+    end
+    local txt = f:read("*a")
+    f:close()
+    return txt:match("applied=(%w+)") or "dawn"
+end
 
 local function show_notification(title, artist, status, frame, timeout)
     timeout = timeout or 4000
@@ -84,12 +96,14 @@ local function show_media_notification(force)
     last_artist = artist
     last_status = status
 
-    if art_url == last_art_url then
+    local theme = current_theme()
+
+    if art_url == last_art_url and theme == last_theme then
         start_animation_loop(title, artist, status)
         return
     end
 
-    local assets_dir = mplug.plugin_dir .. "/dunsh/assets/volume-controller"
+    local assets_dir = mplug.plugin_dir .. "/dunsh/assets/volume-controller/" .. theme
     mplug.spawn("python3", {
         args = {
             mplug.plugin_dir .. "/dunsh/media-renderer.py",
@@ -99,6 +113,7 @@ local function show_media_notification(force)
         },
         on_exit = function(code)
             last_art_url = art_url
+            last_theme = theme
             start_animation_loop(title, artist, status)
         end
     })

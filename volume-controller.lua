@@ -2,7 +2,19 @@ local anim_timer = nil
 local current_frame = 1
 local last_volume = 0
 local last_muted = false
+local last_theme = "dawn"
 local ticks_remaining = 0
+
+local function current_theme()
+    local cache = os.getenv("XDG_CACHE_HOME") or (os.getenv("HOME") .. "/.cache")
+    local f = io.open(cache .. "/mplug/theme-state", "r")
+    if not f then
+        return "dawn"
+    end
+    local txt = f:read("*a")
+    f:close()
+    return txt:match("applied=(%w+)") or "dawn"
+end
 
 local function show_notification(volume, muted, frame, timeout)
     timeout = timeout or 1500
@@ -17,7 +29,7 @@ local function show_notification(volume, muted, frame, timeout)
         state_name = "high"
     end
 
-    local assets_dir = mplug.plugin_dir .. "/dunsh/assets/volume-controller/"
+    local assets_dir = mplug.plugin_dir .. "/dunsh/assets/volume-controller/" .. last_theme .. "/"
     local icon = string.format("%scat_%s_%d.png", assets_dir, state_name, frame)
 
     if muted then
@@ -74,7 +86,8 @@ local function update_volume_notification()
     
     last_volume = math.floor((tonumber(volume_raw) or 0) * 100 + 0.5)
     last_muted = muted
-    
+    last_theme = current_theme()
+
     current_frame = 1
     show_notification(last_volume, last_muted, current_frame)
     
