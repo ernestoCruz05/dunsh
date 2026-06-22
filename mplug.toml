@@ -1,5 +1,5 @@
 name    = "dunsh"
-version = "0.1.0"
+version = "0.1.1"
 
 [collection]
 plugins = [
@@ -13,5 +13,7 @@ plugins = [
     "screenshot",
     "power-menu",
     "audio-switcher",
-    "app-volume"
+    "app-volume",
+    "theme-switcher",
+    "menu-demo"
 ]

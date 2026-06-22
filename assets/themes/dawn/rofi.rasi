@@ -1,0 +1,9 @@
+@import "~/.config/rofi/themes/dark.rasi"
+* {
+    background:     #faf4edff;
+    background-alt: #fffaf3ff;
+    foreground:     #575279ff;
+    selected:       #907aa9ff;
+    active:         #56949fff;
+    urgent:         #b4637aff;
+}
